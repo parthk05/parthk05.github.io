@@ -1,0 +1,388 @@
+/* ---------- Fonts (self-hosted, variable) ---------- */
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/bodoni-moda-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/bodoni-moda-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- Tokens ---------- */
+:root{
+  --sky:#0B1220;        /* page ground */
+  --plate:#0F1829;      /* chart-plate cards */
+  --grid:#16223A;       /* graticule */
+  --line:#22314D;       /* card rules, hairlines */
+  --line-2:#3A4D72;     /* hover rules, dashed slots */
+  --star-off:#5A6E94;   /* unlit layer positions */
+  --white:#FFFFFF;      /* primary pill hover only */
+  --bone:#EDE8DA;       /* headings, primary text */
+  --text:#C9D0DC;       /* running text */
+  --muted:#A9B4C6;      /* secondary text */
+  --ui:#8FB4FF;         /* Interface: blue star */
+  --api:#F5E6B8;        /* API: white star */
+  --ai:#FFB36B;         /* Agents: amber star */
+  --infra:#FF6B5A;      /* Infra: red star */
+
+  --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+
+  --pad:clamp(16px,4vw,48px);
+  --wrap:min(1180px,100% - 2*var(--pad));
+  --bar-h:60px;
+}
+
+.l-ui{--c:var(--ui)}
+.l-api{--c:var(--api)}
+.l-ai{--c:var(--ai)}
+.l-infra{--c:var(--infra)}
+body[data-lane="ui"]{--fc:var(--ui)}
+body[data-lane="api"]{--fc:var(--api)}
+body[data-lane="ai"]{--fc:var(--ai)}
+body[data-lane="infra"]{--fc:var(--infra)}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark;background:var(--sky);scroll-padding-top:calc(var(--bar-h) + 20px);scrollbar-color:var(--line-2) var(--sky)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;color:var(--text);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--bone);color:var(--sky)}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px;border-radius:4px}
+
+.skip{position:absolute;left:var(--pad);top:-100px;z-index:50;padding:.6rem 1rem;background:var(--bone);color:var(--sky);border-radius:999px;font-weight:600;text-decoration:none}
+.skip:focus{top:10px}
+
+/* ---------- Sky: three planes (graticule slow, field stars mid, cards at scroll speed) ---------- */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--sky)}
+.plane{position:absolute}
+/* polar graticule: circles of declination and hour lines from a pole off the top right, plus a dashed ecliptic.
+   Every sky layer turns about that pole: 150px in from the right edge, 350px above the top. */
+.plane-grid{top:0;right:-200px;width:2400px;height:2400px;background:url("assets/graticule.svg") 0 0/2400px 2400px no-repeat;transform-origin:2050px -350px}
+/* bleeds 260-320px past the screen so no edge shows while it turns */
+.plane-stars{top:-260px;left:-320px;right:-320px;height:calc(220% + 520px);background:url("assets/starfield.svg") 0 0/800px 800px repeat;opacity:.8;transform-origin:calc(100% - 470px) -90px}
+.trails{position:absolute;top:-350px;right:150px;max-width:none;overflow:visible;fill:none;stroke:var(--bone);stroke-width:1.25}
+.trails path,.hero-chart .tr{stroke-dasharray:1;stroke-dashoffset:1}
+.trails-open path{stroke-opacity:var(--o)}
+.trails-close{stroke:var(--line-2);stroke-width:1}
+
+/* load: the sky wheels into position and each star trail closes up into a point */
+@media (prefers-reduced-motion:no-preference){
+  .plane-grid{animation:wheel 2.2s var(--ease-out) backwards}
+  .plane-stars{animation:wheel 2.2s var(--ease-out) backwards,fade 1s ease backwards}
+  .trails-open path{animation:trail 1.3s var(--ease-in-out) var(--t) both}
+}
+/* scroll is the crank: the sky climbs and turns, and at the very end the stars draw out into trails again */
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .plane-grid{animation:wheel 2.2s var(--ease-out) backwards,crank-slow linear both;animation-timeline:auto,scroll(root)}
+    .plane-stars{animation:wheel 2.2s var(--ease-out) backwards,fade 1s ease backwards,crank-mid linear both;animation-timeline:auto,auto,scroll(root)}
+    .trails-close path{animation:trace linear both;animation-timeline:scroll(root);animation-range:calc(100% - 110vh) 100%}
+  }
+}
+/* "wheel" uses the separate rotate property so it adds to the scroll transform instead of replacing it */
+@keyframes wheel{from{rotate:14deg}}
+@keyframes crank-slow{to{transform:translateY(-140px) rotate(-14deg)}}
+@keyframes crank-mid{to{transform:translateY(-38%) rotate(-4deg)}}
+@keyframes trail{from{stroke-dashoffset:1}to{stroke-dashoffset:-1}}
+
+/* ---------- Sticky bar + layer filter ---------- */
+.site-bar{position:sticky;top:0;z-index:30;background:var(--sky);border-bottom:1px solid var(--line)}
+.bar-inner{width:var(--wrap);margin-inline:auto;min-height:var(--bar-h);display:flex;align-items:center;gap:20px}
+.wordmark{display:none;font:600 1.2rem/1 var(--display);color:var(--bone);text-decoration:none;white-space:nowrap}
+.site-nav{display:none;gap:1.4rem;font-size:.9375rem}
+.site-nav a{text-decoration:none;color:var(--muted);padding:.5rem 0;transition:color .15s ease}
+.filter{flex:1;display:flex;gap:6px}
+.no-js .filter{display:none}
+.fbtn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:0 .6rem;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--bone);font:600 .875rem/1 var(--sans);cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .12s var(--ease-out)}
+.fbtn:active{transform:scale(.97)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.count{display:none;font:500 .75rem/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.fbtn[data-lane="ui"]{--c:var(--ui)}
+.fbtn[data-lane="api"]{--c:var(--api)}
+.fbtn[data-lane="ai"]{--c:var(--ai)}
+.fbtn[data-lane="infra"]{--c:var(--infra)}
+.fbtn[aria-pressed="true"]{border-color:var(--bone);background:color-mix(in srgb,var(--c) 18%,var(--sky))}
+.fbtn[aria-pressed="true"] .dot{outline:2px solid var(--bone);outline-offset:2px}
+.bar-resume{display:none;align-items:center;gap:.3rem;color:var(--bone);font-weight:600;font-size:.9375rem;white-space:nowrap;text-underline-offset:.3em}
+.status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (hover:hover) and (pointer:fine){
+  .fbtn:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--sky))}
+  .site-nav a:hover{color:var(--bone)}
+}
+@media (max-width:389px){
+  .filter{gap:4px}
+  .fbtn{gap:.35rem;padding:0 .35rem;font-size:.8125rem}
+  .dot{width:7px;height:7px}
+}
+@media (min-width:900px) and (max-width:1239px){.count{display:inline}}
+@media (min-width:720px){
+  .wordmark,.bar-resume{display:inline-flex}
+  .filter{flex:none;margin-left:auto}
+  .fbtn{flex:none;padding:0 .85rem}
+}
+@media (min-width:1240px){.site-nav{display:flex;margin-right:auto}.filter{margin-left:0}.bar-inner{gap:28px}}
+@media (min-width:1360px){.count{display:inline}}
+
+/* ---------- Hero ---------- */
+main{width:var(--wrap);margin-inline:auto}
+.hero{display:grid;gap:2rem;align-items:center;min-height:min(calc(100svh - var(--bar-h)),900px);padding-block:clamp(2.5rem,7vh,5rem) 3rem}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(3.4rem,9.5vw,6rem);line-height:.92;letter-spacing:-.015em;color:var(--bone);font-optical-sizing:auto;text-wrap:balance}
+.role{margin-top:1.4rem;max-width:22ch;font:500 clamp(1.3rem,2.5vw,1.8rem)/1.25 var(--sans);color:var(--bone);text-wrap:balance}
+.now{display:flex;align-items:baseline;gap:.6rem;margin-top:1rem;max-width:52ch;font-size:.9375rem;color:var(--muted)}
+.now::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--bone);transform:translateY(-1px)}
+.lede{margin-top:1.4rem;max-width:56ch;font-size:clamp(1.0625rem,1.5vw,1.1875rem);color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:2rem}
+
+.hero-chart{width:100%;max-width:560px;justify-self:center}
+.hero-chart svg{width:100%;height:auto;overflow:visible}
+.hero-chart .field circle{fill:var(--bone);opacity:.5}
+.hero-chart .ln{fill:none;stroke:var(--bone);stroke-width:1.5;stroke-opacity:.55}
+.hero-chart .tr{fill:none;stroke:var(--c);stroke-width:2}
+.hero-chart .st circle{fill:var(--c)}
+.hero-chart .st .halo{fill:none;stroke:var(--c);stroke-width:1;stroke-opacity:.45}
+.hero-chart .s-ui{--c:var(--ui)}.hero-chart .s-api{--c:var(--api)}.hero-chart .s-ai{--c:var(--ai)}.hero-chart .s-infra{--c:var(--infra)}
+.hero-chart .st{transform-box:fill-box;transform-origin:center;transition:opacity .25s ease,transform .3s var(--ease-out)}
+.hero-chart .labels text{fill:var(--muted);font:500 15px var(--sans)}
+body[data-lane] .hero-chart .st{opacity:.25}
+body[data-lane="ui"] .hero-chart .s-ui,body[data-lane="api"] .hero-chart .s-api,body[data-lane="ai"] .hero-chart .s-ai,body[data-lane="infra"] .hero-chart .s-infra{opacity:1;transform:scale(1.2)}
+
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:3rem}
+}
+@media (max-width:719px){
+  .hero{padding-block:1.75rem 2.5rem;min-height:0}
+  .hero-text{display:flex;flex-direction:column}
+  .hero .actions{order:1;margin:1.6rem 0 0}
+  .hero .lede{order:2;margin-top:1.75rem}
+  .hero-chart{max-width:420px}
+}
+
+/* load: the name rises; each layer star arrives on its own trail, and the line to it draws once it has landed.
+   A trail's head lands at half its 900ms run, so the star appears 450ms after its trail starts. */
+@media (prefers-reduced-motion:no-preference){
+  .hero-text > *{animation:rise .8s var(--ease-out) both;animation-delay:var(--s,0ms)}
+  .hero-text > :nth-child(2){--s:90ms}.hero-text > :nth-child(3){--s:160ms}.hero-text > :nth-child(4){--s:220ms}.hero-text > :nth-child(5){--s:270ms}
+  .hero-chart .field circle{animation:fade 1.2s ease both;animation-delay:200ms}
+  .hero-chart{--t0:300ms;--step:180ms}
+  .hero-chart .tr{animation:trail .9s var(--ease-in-out) calc(var(--t0) + var(--k)*var(--step)) both}
+  .hero-chart .st{animation:pop .5s var(--ease-out) calc(var(--t0) + 420ms + var(--k)*var(--step)) both}
+  .hero-chart .st .halo{transform-box:fill-box;transform-origin:center;animation:focus .9s var(--ease-out) calc(var(--t0) + 420ms + var(--k)*var(--step)) both}
+  .hero-chart .ln{stroke-dasharray:1;animation:trace .7s var(--ease-in-out) calc(var(--t0) + 480ms + (var(--k) + 1)*var(--step)) both}
+  .hero-chart .labels{animation:fade .8s ease both;animation-delay:1.4s}
+}
+
+/* opening screen: the name and constellation hold the centre alone while the stars arrive (0 to 2.5s),
+   then the same two elements glide to their places as the page comes in around them (done by about 3.8s).
+   script.js speeds it up on any scroll, tap or key. --from is measured in index.html. */
+@media (prefers-reduced-motion:no-preference){
+  .intro{--go:2500ms}
+  .intro body{overflow-x:clip}
+  .intro .plane-grid{animation-duration:3.6s,auto}
+  .intro .plane-stars{animation-duration:3.6s,1.2s,auto}
+  .intro .trails-open path{animation-duration:2.2s;stroke-width:1.75}
+  .intro .hero h1,.intro .hero-chart{position:relative;z-index:1;transform-origin:0 0}
+  .intro .hero h1{width:fit-content;animation:fade .9s ease 150ms backwards,carry 1.15s var(--ease-in-out) var(--go) backwards}
+  .intro .hero-chart{--t0:450ms;--step:300ms;animation:carry 1.15s var(--ease-in-out) var(--go) backwards}
+  .intro .hero-chart .labels{animation-delay:1.7s}
+  .intro .hero-text > :not(h1){animation-delay:calc(var(--go) + 550ms + var(--s,0ms))}
+  .intro .site-bar{animation:fade .7s ease calc(var(--go) + 500ms) backwards}
+}
+@keyframes carry{from{transform:var(--from,none)}}
+
+/* ---------- Sections ---------- */
+.block{margin-top:clamp(5rem,10vw,8rem)}
+.sec{padding-top:1.4rem;border-top:1px solid var(--line);font-family:var(--display);font-weight:600;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.01em;color:var(--bone);font-optical-sizing:auto;text-wrap:balance}
+/* a small star runs along each section's rule and draws it, by scroll; the plain rule is always there underneath */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .sec{position:relative}
+    .sec::before,.sec::after{content:"";position:absolute;left:0;width:100%;pointer-events:none;animation:rule-line linear both;animation-timeline:view();animation-range:cover 5% cover 48%}
+    .sec::before{top:-1px;height:1px;background:var(--bone);opacity:.55;transform-origin:0 50%}
+    .sec::after{top:-6px;height:11px;background:url("assets/rule-star.svg") 100% 50%/11px 11px no-repeat;animation-name:rule-star}
+  }
+}
+@keyframes rule-line{from{transform:scaleX(0)}}
+@keyframes rule-star{from{transform:translateX(-100%)}}
+.sec-note{margin-top:1rem;max-width:64ch;color:var(--muted)}
+
+/* ---------- Cards (chart plates) ---------- */
+.cards{display:grid;gap:clamp(14px,1.6vw,20px);margin-top:2.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.cards-two{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.cards-work{grid-template-columns:1fr}
+@media (min-width:640px){.cards-work{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.cards-work{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.legend{margin-top:2.25rem;display:grid;padding:0;overflow:hidden}
+.legend-row{padding:clamp(1.25rem,2.2vw,1.75rem);border-top:1px solid var(--line);transition:background-color .2s ease,opacity .25s ease}
+.legend-row:first-child{border-top:0}
+@media (min-width:900px){.legend{grid-template-columns:1fr 1fr}.legend-row:nth-child(2){border-top:0}.legend-row:nth-child(odd){border-right:1px solid var(--line)}}
+.stack-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.45rem 1.25rem;margin-top:1rem;color:var(--muted);font-size:.9375rem;line-height:1.45}
+.stack-list li{position:relative;padding-left:1rem}
+.stack-list li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.legend-row.is-match{background:color-mix(in srgb,var(--fc) 9%,transparent)}
+body[data-lane] .legend-row.is-dim{opacity:.8}
+.card{position:relative;padding:clamp(1.25rem,2.2vw,1.75rem);background:var(--plate);border:1px solid var(--line);border-radius:14px;transition:border-color .2s ease,opacity .25s ease}
+.card:target{border-color:var(--bone)}
+.card-feature{grid-column:1/-1}
+.card-paper{margin-top:2.25rem;padding:clamp(1.5rem,3vw,2.5rem)}
+@media (min-width:900px){
+  .card-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2.5rem;align-items:start}
+  .card-feature .fig{margin-top:0}
+}
+
+.chart{width:min(100%,232px);aspect-ratio:200/64;margin:0 0 1.25rem}
+.chart svg{width:100%;height:100%;overflow:visible}
+.cf{fill:none;stroke:var(--line-2);stroke-width:1;stroke-dasharray:3 4}
+.cl{fill:none;stroke:var(--bone);stroke-width:1.4;stroke-opacity:.7;transition:stroke-opacity .2s ease}
+.cs{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--ease-out),opacity .25s ease}
+.cs-off{fill:var(--star-off)}
+.cs-on .cs-core{fill:var(--c)}
+.cs-on .cs-halo{fill:none;stroke:var(--c);stroke-opacity:.5;stroke-width:1}
+
+.card h3{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.15;color:var(--bone);font-optical-sizing:auto;text-wrap:balance}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;margin-top:.55rem;font:500 .8125rem/1.5 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.code a{color:var(--bone);text-decoration:none;text-underline-offset:.25em}
+@media (hover:hover) and (pointer:fine){.code a:hover{text-decoration:underline}}
+.layers{display:inline-flex;flex-wrap:wrap;gap:0 .9rem}
+.layers span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:.4rem;border-radius:50%;background:var(--c);transform:translateY(-1px)}
+.card p{margin-top:.85rem;max-width:68ch}
+.card .code + p,.card .code + ul{margin-top:1rem}
+.built{font-size:.9375rem;color:var(--muted)}
+.cite{font-size:.9375rem;color:var(--muted)}
+.cite strong{color:var(--bone);font-weight:700}
+.cite cite{font-style:italic}
+.plain li{margin-top:.4rem;padding-left:1.1rem;position:relative}
+.plain li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--bone);opacity:.6}
+
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}
+.card .links{margin-top:1.1rem}
+.doi{font-size:.8125rem;color:var(--muted);overflow-wrap:anywhere}
+.u{color:var(--bone);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:rgba(237,232,218,.45);transition:text-decoration-color .15s ease}
+@media (hover:hover) and (pointer:fine){.u:hover{text-decoration-color:var(--bone)}}
+.ext{display:inline-block;width:14px;height:14px;margin-left:.2rem;vertical-align:-.12em;flex:none}
+
+.abstract{margin-top:1rem;max-width:68ch}
+.abstract summary{display:inline-flex;align-items:center;min-height:36px;cursor:pointer;list-style:none;color:var(--bone);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:rgba(237,232,218,.45)}
+.abstract summary::-webkit-details-marker{display:none}
+.abstract summary::before{content:"";width:.45rem;height:.45rem;margin:0 .75rem 0 .2rem;border-right:1.5px solid var(--bone);border-bottom:1.5px solid var(--bone);transform:rotate(-45deg);transition:transform .2s var(--ease-out)}
+.abstract[open] summary::before{transform:rotate(45deg)}
+.abstract[open] p{font-size:.9375rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.abstract[open] p{animation:fade-down .28s var(--ease-out) both}}
+
+.layer-title{display:flex;align-items:center;gap:.65rem}
+.layer-title::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+
+@media (hover:hover) and (pointer:fine){
+  .card:hover{border-color:var(--line-2)}
+  .card:hover .cl{stroke-opacity:1}
+}
+
+/* layer filter: matching plates take the star's colour, the rest go quiet */
+.card.is-match{border-color:var(--fc)}
+body[data-lane] .card.is-dim{opacity:.8}
+.card.is-dim .chart,.legend-row.is-dim .layer-title::before{opacity:.3}
+body[data-lane="ui"] .card.is-match .cs-ui,
+body[data-lane="api"] .card.is-match .cs-api,
+body[data-lane="ai"] .card.is-match .cs-ai,
+body[data-lane="infra"] .card.is-match .cs-infra{transform:scale(1.35)}
+
+/* ---------- Pending slots (placeholders to be replaced) ---------- */
+.pending{display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:.9rem;border:1px dashed var(--line-2);border-radius:10px;background:rgba(237,232,218,.025);font:500 .8125rem/1.4 var(--sans);color:var(--muted)}
+.pending-tag{align-self:flex-start;padding:0 .45rem;border:1px solid var(--muted);border-radius:999px;line-height:1.5;font-size:.75rem}
+.fig{aspect-ratio:16/10;width:100%;margin-top:1.25rem}
+.is-pending{color:var(--muted)}
+.is-pending em{font-style:normal;font-size:.75rem;margin-left:.5rem;padding:0 .45rem;border:1px solid var(--muted);border-radius:999px;line-height:1.5}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.35rem;min-height:46px;padding:0 1.2rem;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--bone);font:600 .9375rem/1 var(--sans);text-decoration:none;transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .12s var(--ease-out)}
+.btn.primary{background:var(--bone);border-color:var(--bone);color:var(--sky)}
+.btn:not(.is-pending):active{transform:scale(.97)}
+.btn.is-pending{border-style:dashed;cursor:default;font-weight:500}
+@media (hover:hover) and (pointer:fine){
+  .btn:not(.is-pending):not(.primary):hover{border-color:var(--bone)}
+  .btn.primary:hover{background:var(--white);border-color:var(--white)}
+}
+
+/* ---------- Closing constellation: charted by default, lit star by star as the page ends ---------- */
+.finale{width:100%;height:auto;margin-top:clamp(6rem,12vw,10rem);overflow:visible}
+.finale .cf{stroke-width:.6;stroke-dasharray:2 3}
+.finale .fl{fill:none;stroke:var(--bone);stroke-width:.8;stroke-opacity:.7;stroke-dasharray:1}
+.finale .f-off{fill:var(--star-off)}
+.finale .core{fill:var(--c)}
+.finale .halo{fill:none;stroke:var(--c);stroke-width:.6;stroke-opacity:.5}
+.finale .lit{transform-box:fill-box;transform-origin:center}
+.finale .fs{transition:opacity .25s ease}
+body[data-lane] .finale .fs{opacity:.25}
+body[data-lane="ui"] .finale .l-ui,body[data-lane="api"] .finale .l-api,body[data-lane="ai"] .finale .l-ai,body[data-lane="infra"] .finale .l-infra{opacity:1}
+@media (max-width:719px){.finale .core{r:7px}.finale .halo{r:13px}.finale .f-off{r:4px}.finale .cf,.finale .halo{stroke-width:1.4}.finale .fl{stroke-width:2}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .finale{view-timeline:--finale block}
+    .finale .lit,.finale .fl{animation:pop linear both;animation-timeline:--finale}
+    .finale .fl{animation-name:trace}
+    .finale .lit.f0{animation-range:cover 12% cover 18%}
+    .finale .fl.f1{animation-range:cover 16% cover 26%}
+    .finale .lit.f1{animation-range:cover 25% cover 31%}
+    .finale .fl.f2{animation-range:cover 29% cover 39%}
+    .finale .lit.f2{animation-range:cover 38% cover 44%}
+    .finale .fl.f3{animation-range:cover 42% cover 52%}
+    .finale .lit.f3{animation-range:cover 51% cover 57%}
+  }
+}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;gap:2rem;margin-top:2.5rem;padding:2.5rem 0 5rem;border-top:1px solid var(--line);align-items:start}
+.contact h2{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,6.5vw,4.75rem);line-height:1;color:var(--bone);font-optical-sizing:auto}
+.contact .lede{margin-top:1.1rem}
+.mail{margin-top:1.1rem}
+.mail a{font:500 clamp(1.15rem,3.4vw,1.75rem)/1.3 var(--display);overflow-wrap:anywhere}
+.portrait{aspect-ratio:4/5;width:132px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--plate)}
+.portrait-image{display:block;width:100%;height:100%;object-fit:cover;object-position:54% 0}
+@media (min-width:720px){.contact{grid-template-columns:180px minmax(0,1fr);gap:3rem}.portrait{width:100%}}
+
+.site-foot{width:var(--wrap);margin-inline:auto;padding:1.5rem 0 3rem;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+
+/* ---------- Scroll reveal (armed by JS, motion allowed). Plates never hide: they settle 14px
+   and their constellation traces itself; that drawing is the entrance. ---------- */
+.reveal-ready .card{transform:translateY(14px);transition:transform .9s var(--ease-out) var(--d,0ms),border-color .2s ease,opacity .25s ease}
+.reveal-ready .card.is-seen{transform:none}
+.reveal-ready .card .cl{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease-in-out) calc(var(--d,0ms) + 250ms),stroke-opacity .2s ease}
+.reveal-ready .card.is-seen .cl{stroke-dashoffset:0}
+.reveal-ready .card .cs-on{opacity:0;transform:scale(.3);transition:opacity .4s ease calc(var(--d,0ms) + 150ms + var(--j,0)*120ms),transform .6s var(--ease-out) calc(var(--d,0ms) + 150ms + var(--j,0)*120ms)}
+.reveal-ready .card.is-seen .cs-on{opacity:1;transform:none}
+.reveal-ready body[data-lane="ui"] .card.is-seen.is-match .cs-ui,
+.reveal-ready body[data-lane="api"] .card.is-seen.is-match .cs-api,
+.reveal-ready body[data-lane="ai"] .card.is-seen.is-match .cs-ai,
+.reveal-ready body[data-lane="infra"] .card.is-seen.is-match .cs-infra{transform:scale(1.35)}
+
+/* ---------- Phones: résumé one tap away once the hero buttons scroll off ---------- */
+.float-resume{display:none}
+@media (max-width:719px){
+  .float-resume{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:.3rem;min-height:48px;padding:0 1.2rem;border-radius:999px;background:var(--bone);color:var(--sky);font:600 .9375rem/1 var(--sans);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .22s ease,transform .3s var(--ease-out),visibility 0s linear .3s}
+  .float-resume.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .3s var(--ease-out),visibility 0s}
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes focus{from{opacity:0;transform:scale(2.6)}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes fade-down{from{opacity:0;transform:translateY(-4px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .fbtn:active,.btn:active{transform:none}
+  .card,.cs,.hero-chart .st,.float-resume{transition:none}
+  .float-resume{transform:none}
+}
+
+/* phones: keep the hero chart's layer names readable once the SVG scales down */
+@media (max-width:719px){.hero-chart .labels text{font-size:21px}}
+
+/* very narrow phones: "Backend & DB" shortens to "Backend" in the filter pill (its accessible name stays in full) */
+@media (max-width:359px){.lbl-x{display:none}}

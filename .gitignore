@@ -1,0 +1,17 @@
+resume*.tex
+job-desciption-*
+summary-*.txt
+
+# Build output and local tool state
+_site/
+.playwright-cli/
+tmp-static.html
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+
+# Internal working notes, kept off the public repo
+CLAUDE.md
+PLAN.md
+PRODUCT.md
+DESIGN.md
+.impeccable/

@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parth Kumar · Full-stack software engineer, AI products</title>
+    <meta
+      name="description"
+      content="Parth Kumar is a full-stack software engineer building production AI products: React interfaces, FastAPI services, LLM agent workflows and AWS pipelines."
+    />
+    <meta name="theme-color" content="#0B1220" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Parth Kumar · Full-stack software engineer, AI products"
+    />
+    <meta
+      property="og:description"
+      content="React interfaces, FastAPI services, LLM agent workflows and AWS pipelines, shipped end to end. Co-author of a Springer paper on RFID and blockchain."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/bodoni-moda-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/schibsted-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <script>
+      document.documentElement.className = "js";
+      // Opening screen: skipped for links to a section and for reduced motion.
+      if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches)
+        document.documentElement.classList.add("intro");
+    </script>
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <symbol id="ext" viewBox="0 0 16 16">
+        <path
+          d="M5 11 11 5M6 4.5h5.5V10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+
+    <div class="sky" aria-hidden="true">
+      <div class="plane plane-grid"></div>
+      <div class="plane plane-stars"></div>
+      <!-- star trails, all centred on the graticule's pole: "open" plays once on load, "close" is drawn by the end of the scroll -->
+      <svg class="trails" width="1" height="1" focusable="false">
+        <g class="trails-open">
+          <path style="--t: 667ms; --o: 0.67" pathLength="1" d="M-394 134A416 416 0 0 0 -241 339" />
+          <path style="--t: 664ms; --o: 0.42" pathLength="1" d="M-346 269A438 438 0 0 0 -100 426" />
+          <path style="--t: 389ms; --o: 0.52" pathLength="1" d="M-327 349A478 478 0 0 0 -48 476" />
+          <path style="--t: 286ms; --o: 0.47" pathLength="1" d="M-13 525A525 525 0 0 0 205 483" />
+          <path style="--t: 73ms; --o: 0.46" pathLength="1" d="M-384 421A570 570 0 0 0 -71 566" />
+          <path style="--t: 5ms; --o: 0.48" pathLength="1" d="M-65 597A600 600 0 0 0 144 583" />
+          <path style="--t: 296ms; --o: 0.43" pathLength="1" d="M-627 -22A627 627 0 0 0 -511 363" />
+          <path style="--t: 186ms; --o: 0.68" pathLength="1" d="M-650 131A663 663 0 0 0 -478 460" />
+          <path style="--t: 305ms; --o: 0.41" pathLength="1" d="M-713 -15A713 713 0 0 0 -572 426" />
+          <path style="--t: 339ms; --o: 0.42" pathLength="1" d="M-720 178A742 742 0 0 0 -576 468" />
+          <path style="--t: 346ms; --o: 0.43" pathLength="1" d="M-134 772A784 784 0 0 0 315 718" />
+          <path style="--t: 189ms; --o: 0.49" pathLength="1" d="M-460 672A814 814 0 0 0 -7 814" />
+          <path style="--t: 23ms; --o: 0.68" pathLength="1" d="M-295 808A860 860 0 0 0 286 811" />
+          <path style="--t: 428ms; --o: 0.45" pathLength="1" d="M-563 687A888 888 0 0 0 -129 879" />
+          <path style="--t: 185ms; --o: 0.55" pathLength="1" d="M38 930A931 931 0 0 0 368 855" />
+          <path style="--t: 473ms; --o: 0.44" pathLength="1" d="M-177 961A977 977 0 0 0 244 946" />
+          <path style="--t: 110ms; --o: 0.54" pathLength="1" d="M-803 594A999 999 0 0 0 -308 950" />
+          <path style="--t: 443ms; --o: 0.68" pathLength="1" d="M-543 894A1046 1046 0 0 0 -98 1041" />
+          <path style="--t: 151ms; --o: 0.44" pathLength="1" d="M-619 868A1066 1066 0 0 0 -61 1064" />
+          <path style="--t: 324ms; --o: 0.42" pathLength="1" d="M-807 783A1124 1124 0 0 0 -377 1059" />
+          <path style="--t: 316ms; --o: 0.70" pathLength="1" d="M-1008 569A1157 1157 0 0 0 -510 1039" />
+          <path style="--t: 546ms; --o: 0.67" pathLength="1" d="M-396 1110A1178 1178 0 0 0 405 1106" />
+          <path style="--t: 256ms; --o: 0.48" pathLength="1" d="M-1070 566A1211 1211 0 0 0 -699 989" />
+          <path style="--t: 33ms; --o: 0.62" pathLength="1" d="M-405 1191A1258 1258 0 0 0 421 1186" />
+          <path style="--t: 577ms; --o: 0.68" pathLength="1" d="M-689 1094A1293 1293 0 0 0 167 1282" />
+          <path style="--t: 444ms; --o: 0.45" pathLength="1" d="M-1171 645A1337 1337 0 0 0 -842 1038" />
+          <path style="--t: 635ms; --o: 0.64" pathLength="1" d="M-730 1146A1359 1359 0 0 0 -228 1340" />
+          <path style="--t: 325ms; --o: 0.49" pathLength="1" d="M-951 1054A1420 1420 0 0 0 -302 1387" />
+          <path style="--t: 386ms; --o: 0.63" pathLength="1" d="M-746 1230A1439 1439 0 0 0 -208 1424" />
+          <path style="--t: 346ms; --o: 0.47" pathLength="1" d="M-721 1295A1482 1482 0 0 0 248 1461" />
+          <path style="--t: 514ms; --o: 0.44" pathLength="1" d="M-1131 1012A1518 1518 0 0 0 -449 1450" />
+          <path style="--t: 679ms; --o: 0.41" pathLength="1" d="M-1485 486A1562 1562 0 0 0 -961 1231" />
+          <path style="--t: 497ms; --o: 0.41" pathLength="1" d="M-1286 930A1587 1587 0 0 0 -562 1484" />
+          <path style="--t: 348ms; --o: 0.56" pathLength="1" d="M-1564 496A1641 1641 0 0 0 -900 1372" />
+          <path style="--t: 256ms; --o: 0.43" pathLength="1" d="M-228 1652A1668 1668 0 0 0 654 1535" />
+          <path style="--t: 689ms; --o: 0.62" pathLength="1" d="M-826 1483A1697 1697 0 0 0 26 1697" />
+          <path style="--t: 418ms; --o: 0.44" pathLength="1" d="M-1536 807A1735 1735 0 0 0 -802 1539" />
+          <path style="--t: 373ms; --o: 0.68" pathLength="1" d="M-1754 330A1785 1785 0 0 0 -1275 1249" />
+        </g>
+        <g class="trails-close">
+          <path pathLength="1" d="M-402 178A440 440 0 0 0 -107 427" />
+          <path pathLength="1" d="M-436 238A497 497 0 0 0 -182 463" />
+          <path pathLength="1" d="M-460 347A576 576 0 0 0 -97 568" />
+          <path pathLength="1" d="M-96 642A649 649 0 0 0 305 573" />
+          <path pathLength="1" d="M-389 624A735 735 0 0 0 238 695" />
+          <path pathLength="1" d="M-638 475A796 796 0 0 0 104 789" />
+          <path pathLength="1" d="M-735 472A873 873 0 0 0 15 873" />
+          <path pathLength="1" d="M-543 755A930 930 0 0 0 373 852" />
+          <path pathLength="1" d="M-367 966A1033 1033 0 0 0 328 979" />
+          <path pathLength="1" d="M-937 579A1101 1101 0 0 0 -354 1042" />
+          <path pathLength="1" d="M-1085 471A1183 1183 0 0 0 -319 1139" />
+          <path pathLength="1" d="M-186 1214A1228 1228 0 0 0 546 1100" />
+          <path pathLength="1" d="M-753 1091A1326 1326 0 0 0 434 1253" />
+          <path pathLength="1" d="M-1216 614A1362 1362 0 0 0 -294 1330" />
+          <path pathLength="1" d="M-753 1223A1436 1436 0 0 0 550 1326" />
+          <path pathLength="1" d="M-748 1296A1496 1496 0 0 0 503 1409" />
+          <path pathLength="1" d="M-1096 1175A1607 1607 0 0 0 -33 1607" />
+          <path pathLength="1" d="M-392 1635A1681 1681 0 0 0 602 1570" />
+          <path pathLength="1" d="M-801 1522A1720 1720 0 0 0 237 1704" />
+          <path pathLength="1" d="M-1099 1409A1787 1787 0 0 0 374 1747" />
+        </g>
+      </svg>
+    </div>
+
+    <a class="skip" href="#work">Skip to the work</a>
+
+    <header class="site-bar">
+      <div class="bar-inner">
+        <a class="wordmark" href="#top">Parth Kumar</a>
+        <nav class="site-nav" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#projects">Projects</a>
+          <a href="#research">Research</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="filter" role="group" aria-label="Highlight work by layer">
+          <button
+            class="fbtn"
+            type="button"
+            data-lane="ui"
+            aria-pressed="false"
+          >
+            <i class="dot l-ui" aria-hidden="true"></i>Frontend<span
+              class="count"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <button
+            class="fbtn"
+            type="button"
+            data-lane="api"
+            aria-pressed="false"
+            aria-label="Backend &amp; DB"
+          >
+            <i class="dot l-api" aria-hidden="true"></i
+            ><span class="lbl">Backend<span class="lbl-x"> &amp; DB</span></span
+            ><span class="count" aria-hidden="true"></span>
+          </button>
+          <button
+            class="fbtn"
+            type="button"
+            data-lane="ai"
+            aria-pressed="false"
+          >
+            <i class="dot l-ai" aria-hidden="true"></i>Agents<span
+              class="count"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <button
+            class="fbtn"
+            type="button"
+            data-lane="infra"
+            aria-pressed="false"
+          >
+            <i class="dot l-infra" aria-hidden="true"></i>Infra<span
+              class="count"
+              aria-hidden="true"
+            ></span>
+          </button>
+        </div>
+        <a
+          class="bar-resume"
+          href="https://drive.google.com/file/d/1T04rDFlhTY9Fl6AJN2Y-H-HNr4xBPSYd/view"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Résumé<svg class="ext" aria-hidden="true"><use href="#ext" /></svg
+        ></a>
+      </div>
+      <p class="status" id="filter-status" role="status"></p>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" id="current" data-lanes="ui api ai infra">
+        <div class="hero-text">
+          <h1>Parth Kumar</h1>
+          <p class="role">
+            Full-stack software engineer building production AI products.
+          </p>
+          <p class="now">
+            Software Engineer at KrtrimaIQ Cognitive Solutions, Bengaluru, since
+            November 2024
+          </p>
+          <p class="lede">
+            I build AI products end to end: the React interface, the FastAPI
+            services behind it, the LLM and agent workflows on top, and the AWS
+            pipeline that ships it. At KrtrimaIQ I work on a clinical-trial
+            protocol platform. I am also a co-author of a Springer conference
+            paper on RFID and blockchain.
+          </p>
+          <div class="actions">
+            <a
+              class="btn primary"
+              href="https://drive.google.com/file/d/1T04rDFlhTY9Fl6AJN2Y-H-HNr4xBPSYd/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Résumé<svg class="ext" aria-hidden="true">
+                <use href="#ext" /></svg
+            ></a>
+            <a class="btn" href="mailto:parthkumar632@gmail.com">Email</a>
+            <a
+              class="btn"
+              href="https://www.linkedin.com/in/parth-kumar-b6252018b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn<svg class="ext" aria-hidden="true">
+                <use href="#ext" /></svg
+            ></a>
+            <a
+              class="btn"
+              href="https://github.com/parthk05"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub<svg class="ext" aria-hidden="true">
+                <use href="#ext" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure
+          class="hero-chart"
+          role="img"
+          aria-label="A constellation of the four layers Parth works across: Frontend, Backend and DB, Agents and Infra. Each star is sized by how many pieces of work touch that layer."
+        >
+          <svg viewBox="0 0 560 440">
+            <g class="field">
+              <circle cx="40" cy="60" r="1.6" />
+              <circle cx="520" cy="330" r="2" />
+              <circle cx="150" cy="420" r="1.4" />
+              <circle cx="330" cy="40" r="1.6" />
+              <circle cx="300" cy="360" r="2.6" />
+              <circle cx="500" cy="190" r="1.2" />
+              <circle cx="60" cy="190" r="1.2" />
+              <circle cx="420" cy="400" r="1.5" />
+            </g>
+            <g class="arrivals">
+              <path
+                class="tr s-ui"
+                style="--k: 0"
+                pathLength="1"
+                d="M-110.9 -14.4 A771.0 771.0 0 0 0 90 300"
+              />
+              <path
+                class="tr s-api"
+                style="--k: 1"
+                pathLength="1"
+                d="M87.9 -89.9 A558.7 558.7 0 0 0 230 140"
+              />
+              <path
+                class="tr s-ai"
+                style="--k: 2"
+                pathLength="1"
+                d="M196.3 47.0 A523.3 523.3 0 0 0 390 210"
+              />
+              <path
+                class="tr s-infra"
+                style="--k: 3"
+                pathLength="1"
+                d="M332.6 -39.0 A362.5 362.5 0 0 0 470 70"
+              />
+            </g>
+            <g class="lines">
+              <path
+                class="ln"
+                style="--k: 0"
+                pathLength="1"
+                d="M90 300 L230 140"
+              />
+              <path
+                class="ln"
+                style="--k: 1"
+                pathLength="1"
+                d="M230 140 L390 210"
+              />
+              <path
+                class="ln"
+                style="--k: 2"
+                pathLength="1"
+                d="M390 210 L470 70"
+              />
+            </g>
+            <g class="stars">
+              <g class="st s-ui" style="--k: 0">
+                <circle class="halo" cx="90" cy="300" r="28" />
+                <circle cx="90" cy="300" r="16" />
+              </g>
+              <g class="st s-api" style="--k: 1">
+                <circle class="halo" cx="230" cy="140" r="28" />
+                <circle cx="230" cy="140" r="16" />
+              </g>
+              <g class="st s-ai" style="--k: 2">
+                <circle class="halo" cx="390" cy="210" r="28" />
+                <circle cx="390" cy="210" r="16" />
+              </g>
+              <g class="st s-infra" style="--k: 3">
+                <circle class="halo" cx="470" cy="70" r="19" />
+                <circle cx="470" cy="70" r="10" />
+              </g>
+            </g>
+            <g class="labels">
+              <text x="90" y="342" text-anchor="middle">Frontend</text>
+              <text x="230" y="102" text-anchor="middle">Backend &amp; DB</text>
+              <text x="390" y="254" text-anchor="middle">Agents</text>
+              <text x="470" y="36" text-anchor="middle">Infra</text>
+            </g>
+          </svg>
+        </figure>
+      </section>
+
+      <script>
+        // Opening screen: work out how far the name and the constellation sit from the centre of the
+        // screen, so CSS can start them there, large, and glide them home.
+        (() => {
+          const root = document.documentElement;
+          if (!root.classList.contains("intro")) return;
+          const chart = document.querySelector(".hero-chart");
+          const name = document.querySelector(".hero h1");
+          // offset* ignores transforms, so this can run again while the opening is playing
+          const place = (el, maxScale, cy) => {
+            const w = el.offsetWidth, h = el.offsetHeight, vw = root.clientWidth, vh = innerHeight;
+            let left = 0, top = 0;
+            for (let n = el; n; n = n.offsetParent) { left += n.offsetLeft; top += n.offsetTop; }
+            const scale = Math.min((vw * 0.86) / w, (vh * 0.54) / h, maxScale);
+            const x = (vw - w * scale) / 2 - left;
+            const y = vh * cy - (h * scale) / 2 - top;
+            el.style.setProperty("--from", `translate(${x}px,${y}px) scale(${scale})`);
+          };
+          const measure = () => { place(name, 1.3, 0.17); place(chart, 1.6, 0.6); };
+          measure();
+          document.fonts.ready.then(measure); // the name changes width once its font arrives
+        })();
+      </script>
+
+      <!-- WORK EXPERIENCE -->
+      <section class="block" aria-labelledby="work">
+        <h2 class="sec" id="work">Work experience</h2>
+        <p class="sec-note">
+          KrtrimaIQ Cognitive Solutions, Bengaluru. Software Engineer since
+          November 2024; AI Engineer Intern from August to November 2024.
+          Before that, Full Stack Engineer Intern at Baaz, Bengaluru, from May
+          2023 to January 2024. Each card's stars light the layers that piece of
+          work touched.
+        </p>
+
+        <div class="cards cards-work">
+          <article
+            class="card card-feature"
+            id="clinical-trial-platform"
+            data-release
+            data-lanes="ui api ai"
+          >
+            <div class="card-main">
+              <div class="chart" aria-hidden="true"></div>
+              <h3>Clinical Trial Protocol Generation platform</h3>
+              <p class="code">
+                <span class="layers"
+                  ><span class="l-ui">Frontend</span
+                  ><span class="l-api">Backend &amp; DB</span
+                  ><span class="l-ai">Agents</span></span
+                >
+              </p>
+              <p>
+                A production platform where researchers create, review and
+                manage complex regulatory documents. A React front end talks to
+                FastAPI and Python services over SQL Server, split into
+                microservices, with LLM workflows for protocol generation and
+                in-document assistance.
+              </p>
+              <p class="built">
+                Built with React, FastAPI, Python, SQL Server, microservices and
+                LLMs.
+              </p>
+            </div>
+            <div class="pending fig" data-pending="figure-clinical-trial">
+              <span class="pending-tag">pending</span>
+              <span class="pending-name"
+                >Architecture diagram, clinical-trial platform</span
+              >
+            </div>
+          </article>
+
+          <article
+            class="card"
+            id="collab-editor"
+            data-release
+            data-lanes="ui api"
+          >
+            <div class="chart" aria-hidden="true"></div>
+            <h3>Collaborative editor</h3>
+            <p class="code">
+              <span class="layers"
+                ><span class="l-ui">Frontend</span
+                ><span class="l-api">Backend &amp; DB</span></span
+              >
+            </p>
+            <p>
+              A Google Docs–style rich-text editor inside the platform, built on
+              TipTap, Yjs, HocusPocus and WebSockets: real-time co-editing,
+              autosave, comments, snapshots, document comparison and version
+              history, with conflict-free synchronisation.
+            </p>
+          </article>
+
+          <article class="card" id="auth-service" data-release data-lanes="api">
+            <div class="chart" aria-hidden="true"></div>
+            <h3>Authentication service</h3>
+            <p class="code">
+              <span class="layers"
+                ><span class="l-api">Backend &amp; DB</span></span
+              >
+            </p>
+            <p>
+              Owned the authentication microservice end to end: OAuth 2.0
+              authentication and authorisation on Keycloak, from service code
+              through integration and deployment.
+            </p>
+          </article>
+
+          <article
+            class="card"
+            id="aws-delivery"
+            data-release
+            data-lanes="infra"
+          >
+            <div class="chart" aria-hidden="true"></div>
+            <h3>AWS delivery and backups</h3>
+            <p class="code">
+              <span class="layers"><span class="l-infra">Infra</span></span>
+            </p>
+            <p>
+              Planned and built the CI/CD pipelines and containerised deployment
+              on Docker, ECS, ECR, EC2, S3, an Application Load Balancer and RDS
+              PostgreSQL, with separate staging and deployment workflows. Lambda
+              and EventBridge Scheduler run periodic S3 and PostgreSQL backups.
+            </p>
+          </article>
+
+          <article
+            class="card"
+            id="company-site"
+            data-release
+            data-lanes="ui infra"
+          >
+            <div class="chart" aria-hidden="true"></div>
+            <h3>Company website</h3>
+            <p class="code">
+              <span class="layers"
+                ><span class="l-ui">Frontend</span
+                ><span class="l-infra">Infra</span></span
+              >
+            </p>
+            <p>
+              Led the company's website: ongoing maintenance, bug fixes and
+              feature work, plus its CI/CD pipeline.
+            </p>
+          </article>
+
+          <article
+            class="card"
+            id="hiring-assistant"
+            data-release
+            data-lanes="ai"
+          >
+            <div class="chart" aria-hidden="true"></div>
+            <h3>GenAI hiring assistant</h3>
+            <p class="code">
+              <time>Aug – Nov 2024</time
+              ><span class="layers"><span class="l-ai">Agents</span></span>
+            </p>
+            <p>
+              Built as an AI Engineer Intern on enterprise LLMs. It generates
+              job descriptions, interview questionnaires, interview summaries
+              and candidate evaluation reports. Output quality improved through
+              prompt engineering, response evaluation and structured outputs.
+            </p>
+          </article>
+
+          <article
+            class="card"
+            id="baaz-internship"
+            data-release
+            data-lanes="ui api"
+          >
+            <div class="chart" aria-hidden="true"></div>
+            <h3>Full-stack internship at Baaz</h3>
+            <p class="code">
+              <time>May 2023 – Jan 2024</time
+              ><span class="layers"
+                ><span class="l-ui">Frontend</span
+                ><span class="l-api">Backend &amp; DB</span></span
+              >
+            </p>
+            <p>
+              Worked in an existing codebase, improving its Node.js and
+              Express.js backend and adding React components to the interface.
+              Also built a React Native mobile app for an ed-tech client to
+              publish courses and keep track of student progress.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- AI PLATFORM PROJECTS -->
+      <section class="block" aria-labelledby="projects">
+        <h2 class="sec" id="projects">Projects</h2>
+        <div class="cards cards-two">
+          <article
+            class="card card-feature"
+            id="skin-lesion-classifier"
+            data-release
+            data-lanes=""
+          >
+            <div class="card-main">
+              <h3>Skin lesion classification on HAM10000</h3>
+              <p>
+                An educational machine-learning project that sorts dermoscopic
+                images into seven classes with a fine-tuned EfficientNet-B0, with
+                Grad-CAM explanations and a small Gradio demo. Data is split by
+                lesion, so photos of one lesion never land in both training and
+                test. On 1,502 held-out images the baseline reached 0.709
+                balanced accuracy, short of the 0.75 target. Not a medical
+                device.
+              </p>
+              <p class="built">
+                Built with Python, timm EfficientNet-B0, Grad-CAM and Gradio.
+              </p>
+              <p class="links">
+                <a
+                  class="u"
+                  href="https://github.com/parthk05/skin-cancer-detection"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code on GitHub<svg class="ext" aria-hidden="true">
+                    <use href="#ext" /></svg
+                ></a>
+              </p>
+            </div>
+            <div class="pending fig" data-pending="figure-skin-lesion">
+              <span class="pending-tag">pending</span>
+              <span class="pending-name"
+                >Results figure, skin lesion classifier</span
+              >
+            </div>
+          </article>
+
+          <article
+            class="card"
+            id="agentic-mcp-platform"
+            data-release
+            data-lanes="ai"
+          >
+            <div class="chart" aria-hidden="true"></div>
+            <h3>Enterprise Agentic AI platform on a custom MCP layer</h3>
+            <p class="code">
+              <span class="layers"><span class="l-ai">Agents</span></span>
+            </p>
+            <p>
+              AI agents that read and act on enterprise software through a
+              self-built Model Context Protocol ecosystem. Specialised agents
+              cover frontend, backend, database, DevOps, documentation and
+              architecture work, coordinated by LangGraph pipelines that plan,
+              reason and run tools across long workflows. A context layer of
+              semantic search, RAG, embeddings, vector search and knowledge
+              graphs lets them reason across large codebases.
+            </p>
+            <p class="built">
+              Built with MCP, LangGraph, RAG, vector search and knowledge
+              graphs.
+            </p>
+            <div class="pending fig" data-pending="figure-agentic-mcp">
+              <span class="pending-tag">pending</span>
+              <span class="pending-name"
+                >Architecture diagram, agentic platform</span
+              >
+            </div>
+            <p class="links">
+              <span class="is-pending" data-pending="link-agentic-mcp"
+                >Write-up<em>pending</em></span
+              >
+            </p>
+          </article>
+
+          <article
+            class="card"
+            id="llm-eval-framework"
+            data-release
+            data-lanes="ai"
+          >
+            <div class="chart" aria-hidden="true"></div>
+            <h3>LLM evaluation, governance and observability framework</h3>
+            <p class="code">
+              <span class="layers"><span class="l-ai">Agents</span></span>
+            </p>
+            <p>
+              An evaluation framework that measures hallucination, factual
+              correctness, grounding, citation quality, faithfulness and
+              consistency across several large language models. Automated
+              pipelines run prompt experiments, regression tests and model
+              comparisons, and automated quality scoring improved how well
+              responses stayed grounded.
+            </p>
+            <p class="built">
+              Covers prompt experiments, regression testing, model comparison
+              and quality scoring.
+            </p>
+            <div class="pending fig" data-pending="figure-llm-eval">
+              <span class="pending-tag">pending</span>
+              <span class="pending-name"
+                >Pipeline diagram, evaluation framework</span
+              >
+            </div>
+            <p class="links">
+              <span class="is-pending" data-pending="link-llm-eval"
+                >Write-up<em>pending</em></span
+              >
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section class="block" aria-labelledby="research">
+        <h2 class="sec" id="research">Published research</h2>
+        <article
+          class="card card-paper"
+          id="springer-2025-06"
+          data-release
+          data-lanes=""
+        >
+          <h3>
+            Prevention of Misuse of Prescribed Drugs Using RFID and Blockchain
+          </h3>
+          <p class="code"><time>June 2025</time></p>
+          <p class="cite">
+            B. Vaibhav, M. Deekshitha, K. P. Sharmila, Namir Kalra,
+            <strong>Parth Kumar</strong>, Rahul Ranjan Jha. In
+            <cite>Advances in Intelligent Computing and Communication</cite>,
+            Lecture Notes in Networks and Systems, Springer Nature Singapore,
+            2025, pp. 417–426. From ICAC 2024, Bhubaneswar, 13–14 December 2024.
+          </p>
+          <p>
+            A system that follows prescribed drugs from the manufacturer through
+            each distributor to the consumer. RFID tags on the packaging carry
+            the batch information, and a blockchain records every hand-off so a
+            governing authority can trace a drug and verify where it came from.
+            Participants hold role-based permissions, and a distributor can
+            cancel drugs that have been compromised.
+          </p>
+          <details class="abstract">
+            <summary>Read the full abstract</summary>
+            <p>
+              The misuse of prescribed drugs poses a threat to public health and
+              safety. This paper proposes a system that combines RFID and
+              blockchain technology to address and counter this issue.
+              Blockchain's ability to provide transparency, traceability, and
+              accountability helps benefit this system and its participants. The
+              RFID technology incorporated on the other hand helps provide a
+              user-friendly interface to the system, where RFID tags attached to
+              the drug packaging are carried throughout the supply chain and
+              provide basic information transfer through it. The manufacturer is
+              given the vital role of entering all the required information for
+              a new batch of drugs. The manufacturer also enters information
+              about the distributor. The batch must be forwarded similarly to
+              every distributor. Information about the next distributor in the
+              supply chain is provided to the blockchain. This process continues
+              until a given drug packaging reaches the consumer. The governing
+              authority is granted access to the blockchain, where it utilizes
+              its traceability features. The blockchain facilitates verification
+              of origin and legitimacy of prescribed drugs. In conclusion, our
+              proposed system employs RFID and blockchain technology to prevent
+              the misuse of prescribed drugs. With established, role-based
+              permissions; each participant (e.g., manufacturer &amp;
+              distributor) can securely manage the drug data. Secondly, the
+              distributor can unilaterally cancel drugs that have been
+              compromised thereby ensuring safe distribution. This, in turn,
+              increases transparency and traceability to ensure public health is
+              protected.
+            </p>
+          </details>
+          <p class="links">
+            <a
+              class="u"
+              href="https://link.springer.com/chapter/10.1007/978-981-96-4071-3_34"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read the paper on Springer<svg class="ext" aria-hidden="true">
+                <use href="#ext" /></svg></a
+            ><span class="doi">DOI 10.1007/978-981-96-4071-3_34</span>
+          </p>
+        </article>
+      </section>
+
+      <!-- STACK BY LAYER -->
+      <section class="block" aria-labelledby="stack">
+        <h2 class="sec" id="stack">Stack by layer</h2>
+        <div class="card legend">
+          <div class="legend-row" data-lanes="ui">
+            <h3 class="layer-title l-ui">Frontend</h3>
+            <ul class="stack-list">
+              <li>React.js</li>
+              <li>JavaScript</li>
+              <li>Material UI</li>
+              <li>Tailwind CSS</li>
+              <li>TipTap</li>
+              <li>Yjs</li>
+              <li>Playwright</li>
+            </ul>
+          </div>
+          <div class="legend-row" data-lanes="api">
+            <h3 class="layer-title l-api">Backend &amp; DB</h3>
+            <ul class="stack-list">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>Node.js</li>
+              <li>Express.js</li>
+              <li>REST APIs</li>
+              <li>WebSockets</li>
+              <li>JWT</li>
+              <li>Microservices</li>
+              <li>Distributed systems</li>
+              <li>SQL</li>
+              <li>PostgreSQL</li>
+              <li>MongoDB</li>
+              <li>Postman</li>
+            </ul>
+          </div>
+          <div class="legend-row" data-lanes="ai">
+            <h3 class="layer-title l-ai">Agents</h3>
+            <ul class="stack-list">
+              <li>Single and Multi-agent systems</li>
+              <li>Model Context Protocol</li>
+              <li>LangChain</li>
+              <li>LangGraph</li>
+              <li>Tool and function calling</li>
+              <li>Orchestration</li>
+              <li>Prompt engineering</li>
+              <li>Structured outputs</li>
+              <li>RAG</li>
+              <li>Context engineering</li>
+              <li>AI evaluation</li>
+              <li>Claude Code</li>
+            </ul>
+          </div>
+          <div class="legend-row" data-lanes="infra">
+            <h3 class="layer-title l-infra">Infra</h3>
+            <ul class="stack-list">
+              <li>System Design</li>
+              <li>Docker</li>
+              <li>AWS: S3, RDS, ECS, EC2, Lambda</li>
+              <li>NGINX</li>
+              <li>Azure DevOps</li>
+              <li>CI/CD Pipeline</li>
+              <li>Git</li>
+              <li>Github</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- BACKGROUND -->
+      <section class="block" aria-labelledby="background">
+        <h2 class="sec" id="background">Background</h2>
+        <div class="cards cards-two">
+          <article class="card" id="education" data-release data-lanes="">
+            <h3>B.E. Electronics and Communication Engineering</h3>
+            <p class="code"><time>2019 – 2023</time></p>
+            <p>CMR Institute of Technology, Bengaluru. CGPA 8.3 / 10.</p>
+          </article>
+          <article class="card" id="achievements" data-release data-lanes="">
+            <h3>Achievements and certifications</h3>
+            <ul class="plain">
+              <li>5-Star Java Programmer on HackerRank</li>
+              <li>3rd place, VTU Zonal Table Tennis Championship</li>
+              <li>Python for Everybody Specialization, Coursera</li>
+              <li>MERN Stack Development, Udemy</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- CLOSING CONSTELLATION: all four layers light and join as the page ends -->
+      <svg
+        class="finale"
+        viewBox="0 0 600 126"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <polyline class="cf" points="24,104 206,34 402,82 576,22" />
+        <path class="fl f1" pathLength="1" d="M24 104 L206 34" />
+        <path class="fl f2" pathLength="1" d="M206 34 L402 82" />
+        <path class="fl f3" pathLength="1" d="M402 82 L576 22" />
+        <circle class="f-off" cx="24" cy="104" r="2.2" />
+        <g class="fs l-ui">
+          <g class="lit f0">
+            <circle class="halo" cx="24" cy="104" r="8" />
+            <circle class="core" cx="24" cy="104" r="4.5" />
+          </g>
+        </g>
+        <circle class="f-off" cx="206" cy="34" r="2.2" />
+        <g class="fs l-api">
+          <g class="lit f1">
+            <circle class="halo" cx="206" cy="34" r="8" />
+            <circle class="core" cx="206" cy="34" r="4.5" />
+          </g>
+        </g>
+        <circle class="f-off" cx="402" cy="82" r="2.2" />
+        <g class="fs l-ai">
+          <g class="lit f2">
+            <circle class="halo" cx="402" cy="82" r="8" />
+            <circle class="core" cx="402" cy="82" r="4.5" />
+          </g>
+        </g>
+        <circle class="f-off" cx="576" cy="22" r="2.2" />
+        <g class="fs l-infra">
+          <g class="lit f3">
+            <circle class="halo" cx="576" cy="22" r="8" />
+            <circle class="core" cx="576" cy="22" r="4.5" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- CONTACT -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="portrait">
+          <img
+            class="portrait-image"
+            src="assets/profile_picture.jpg"
+            alt="Parth Kumar"
+            width="400"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="contact-text">
+          <h2 id="contact-title">Get in touch</h2>
+          <p class="lede">
+            Hiring for a full-stack or AI engineering role? Send an email or
+            find me on LinkedIn.
+          </p>
+          <p class="mail">
+            <a class="u" href="mailto:parthkumar632@gmail.com"
+              >parthkumar632@gmail.com</a
+            >
+          </p>
+          <div class="actions">
+            <a
+              class="btn primary"
+              href="https://drive.google.com/file/d/1T04rDFlhTY9Fl6AJN2Y-H-HNr4xBPSYd/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Résumé<svg class="ext" aria-hidden="true">
+                <use href="#ext" /></svg
+            ></a>
+            <a
+              class="btn"
+              href="https://www.linkedin.com/in/parth-kumar-b6252018b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn<svg class="ext" aria-hidden="true">
+                <use href="#ext" /></svg
+            ></a>
+            <a
+              class="btn"
+              href="https://github.com/parthk05"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub<svg class="ext" aria-hidden="true">
+                <use href="#ext" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <a
+      class="float-resume"
+      href="https://drive.google.com/file/d/1T04rDFlhTY9Fl6AJN2Y-H-HNr4xBPSYd/view"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Résumé<svg class="ext" aria-hidden="true"><use href="#ext" /></svg
+    ></a>
+
+    <footer class="site-foot">
+      <p>Parth Kumar, Bengaluru, India. 2026.</p>
+    </footer>
+
+    <script src="script.js?v=4" defer></script>
+  </body>
+</html>
